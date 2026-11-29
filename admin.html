@@ -68,6 +68,7 @@ button,select,input{font:inherit;color:inherit}
   <select id="page" aria-label="Сторінка для редагування" hidden>
     <option value="index.html">Головна</option>
     <option value="magazyn.html">Первинна консультація</option>
+    <option value="sesiya.html">Сесії для постійних клієнтів</option>
     <option value="konsaltynh.html">Бізнес-консалтинг</option>
     <option value="biznes-z-rozumom.html">«Бізнес з розумом»</option>
     <option value="atmakhilinh.html">Атмахілінг</option>
@@ -136,9 +137,11 @@ button,select,input{font:inherit;color:inherit}
     ['695992', 'Грошовий потік — атмахілінг, група'],
     ['biz-diag', 'Діагностика бізнесу'],
     ['biz-cons', 'Бізнес-консультування'],
-    ['biz-int', 'Інтеграція та супровід']
+    ['biz-int', 'Інтеграція та супровід'],
+    ['sesiya', 'Сесія для постійних клієнтів, 60 хв'],
+    ['sesiya-4', 'Пакет із 4 сесій']
   ];
-  var PRICE_PAGES = ['index.html', 'magazyn.html', 'konsaltynh.html', 'atmakhilinh.html', 'biznes-z-rozumom.html'];
+  var PRICE_PAGES = ['index.html', 'magazyn.html', 'konsaltynh.html', 'atmakhilinh.html', 'biznes-z-rozumom.html', 'sesiya.html'];
   var pricesEl = $('prices'), pform = $('pform'), psave = $('psave'), pricesSha = '';
   PRODUCTS.forEach(function(pr){
     var l = document.createElement('label');

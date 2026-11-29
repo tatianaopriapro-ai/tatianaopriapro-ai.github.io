@@ -13,7 +13,7 @@
         '<label>Ім\'я<input name="n" required maxlength="60" autocomplete="given-name"></label>' +
         '<label>Телефон<input name="c" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="+380 67 123 45 67"></label>' +
         '<label>Електронна пошта <span class="fw-opt">(необов’язково)</span><input name="e" type="email" maxlength="80" autocomplete="email" placeholder="name@example.com"></label>' +
-        '<label>Ваш запит<textarea name="t" rows="3" maxlength="800" placeholder="Кілька слів про ситуацію"></textarea></label>' +
+        '<label><span class="fw-tl">Ваш запит</span><textarea name="t" rows="3" maxlength="800" placeholder="Кілька слів про ситуацію"></textarea></label>' +
         '<input class="fw-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<button class="btn" type="submit">Надіслати заявку</button>' +
         '<button class="btn gold fw-pay" type="button">Оплатити онлайн</button>' +
@@ -23,7 +23,10 @@
     '</div>';
   document.body.appendChild(box);
   var btn = box.querySelector('.fw-btn'), panel = box.querySelector('.fw-panel'), form = box.querySelector('form'), topic = 'Первинна консультація';
-  var PAYABLE = {'Первинна консультація': '602967', 'Цикл сеансів атмахілінгу, персональний': '618782', 'Грошовий потік — атмахілінг, група': '695992', 'Діагностика бізнесу': 'biz-diag', 'Бізнес-консультування': 'biz-cons', 'Інтеграція та супровід': 'biz-int'};
+  var PAYABLE = {'Первинна консультація': '602967', 'Цикл сеансів атмахілінгу, персональний': '618782', 'Грошовий потік — атмахілінг, група': '695992', 'Діагностика бізнесу': 'biz-diag', 'Бізнес-консультування': 'biz-cons', 'Інтеграція та супровід': 'biz-int', 'Сесія, 60 хвилин': 'sesiya', 'Пакет із 4 сесій': 'sesiya-4'};
+  /* сесії для постійних клієнтів: лише передоплата, замість запиту — дата, про яку домовилися */
+  var SESSION = {'Сесія, 60 хвилин': '60 хвилин. Вкажіть дату й час, про які ми домовилися, і оплатіть онлайн.', 'Пакет із 4 сесій': '4 сесії по 60 хвилин. Вкажіть дату першої сесії, про яку ми домовилися, і оплатіть онлайн.'};
+  var tl = box.querySelector('.fw-tl'), ta = form.elements.t, TL0 = tl.textContent, PH0 = ta.placeholder;
   var payBtn = box.querySelector('.fw-pay');
   var T0 = box.querySelector('.fw-t').textContent;
   /* актуальні ціни зберігаються в prices.json — їх змінюють в адмінці */
@@ -37,11 +40,17 @@
     }
   }).catch(function(){});
   function open(t){
-    if (t){ topic = t; box.querySelector('.fw-cap').textContent = t; form.elements.t.value = 'Хочу замовити: ' + t; }
+    if (t){ topic = t; box.querySelector('.fw-cap').textContent = t; form.elements.t.value = SESSION[t] ? '' : 'Хочу замовити: ' + t; }
     payBtn.hidden = !PAYABLE[topic];
+    var ses = !!SESSION[topic];
+    sendBtn.hidden = ses; ta.required = ses;
+    tl.textContent = ses ? 'Дата й час сесії' : TL0;
+    ta.placeholder = ses ? 'Наприклад: 4 грудня, 18:00' : PH0;
+    box.querySelector('h3').textContent = ses ? 'Оплата сесії' : 'З чого почати?';
     var INFO = {'Цикл сеансів атмахілінгу, персональний': '306 €. Оплатіть онлайн або залиште заявку — узгодимо час і деталі.', 'Грошовий потік — атмахілінг, група': '161 €. Оплатіть онлайн або залиште заявку — надішлю розклад групи.', 'Діагностика бізнесу': '300 €. Оплатіть онлайн або залиште заявку — узгодимо час і деталі.', 'Бізнес-консультування': '900 €. Оплатіть онлайн або залиште заявку — узгодимо час і деталі.', 'Інтеграція та супровід': '300 €. Оплатіть онлайн або залиште заявку — узгодимо час і деталі.'};
     if (t) box.querySelector('.fw-t').textContent = INFO[t] || (t === 'Первинна консультація' ? T0 : 'Залиште контакти — я напишу вам і відповім на запитання.');
     if (t && INFO[t] && P[PAYABLE[t]]) box.querySelector('.fw-t').textContent = INFO[t].replace(/^[\d\s]+€/, fmt(P[PAYABLE[t]]) + ' €');
+    if (ses) box.querySelector('.fw-t').textContent = (P[PAYABLE[topic]] ? fmt(P[PAYABLE[topic]]) + ' € · ' : '') + SESSION[topic];
     panel.hidden = false; btn.setAttribute('aria-expanded', true); box.classList.add('open');
     form.elements.n.focus();
   }
@@ -122,6 +131,7 @@
       })
       .catch(function(){
         payBtn.disabled = false; payBtn.textContent = 'Оплатити онлайн';
+        sendBtn.hidden = false;
         say('Онлайн-оплата зараз недоступна. Надішліть заявку — я зв\'яжуся з вами й надішлю посилання на оплату.', false);
       });
   });

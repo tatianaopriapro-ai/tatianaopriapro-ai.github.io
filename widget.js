@@ -19,7 +19,7 @@
         '<button class="btn gold fw-pay" type="button">Оплатити онлайн</button>' +
         '<p class="fw-msg" role="status" hidden></p>' +
       '</form>' +
-      '<p class="fw-n">Заявка одразу надходить Тетяні. Натискаючи кнопку, ви погоджуєтеся з <a href="polityka.html">політикою конфіденційності</a>.</p>' +
+      '<p class="fw-n">Заявка одразу надходить Тетяні. Натискаючи кнопку, ви приймаєте <a href="oferta.html">умови оферти</a> і погоджуєтеся на обробку ваших даних, зокрема про стан здоров\u2019я, згідно з <a href="polityka.html">політикою конфіденційності</a>.</p>' +
     '</div>';
   document.body.appendChild(box);
   var btn = box.querySelector('.fw-btn'), panel = box.querySelector('.fw-panel'), form = box.querySelector('form'), topic = 'Первинна консультація';
@@ -38,7 +38,26 @@
       T0 = T0.replace(/· [\d\s]+€/, '· ' + fmt(P['602967']) + ' €');
       if (topic === 'Первинна консультація') box.querySelector('.fw-t').textContent = T0;
     }
-  }).catch(function(){});
+  }).catch(function(){}).then(showUah);
+  /* орієнтовна сума в гривні за сьогоднішнім курсом НБУ — поруч із ціною в євро */
+  function showUah(){
+    var els = document.querySelectorAll('[data-price]');
+    if (!els.length) return;
+    fetch('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&json').then(function(r){ return r.json(); }).then(function(j){
+      var rate = j && j[0] && j[0].rate;
+      if (!rate) return;
+      [].forEach.call(els, function(el){
+        var eur = P[el.getAttribute('data-price')] || parseFloat(el.textContent.replace(/\s/g, ''));
+        if (!eur) return;
+        var uah = fmt(Math.round(eur * rate / 10) * 10) + ' грн';
+        var inline = el.tagName === 'SPAN' && !el.classList.contains('price');
+        var u = document.createElement(inline ? 'span' : 'small');
+        u.className = inline ? 'uah-i' : 'uah';
+        u.textContent = inline ? ' (≈ ' + uah + ')' : '≈ ' + uah + ' за курсом НБУ';
+        el.appendChild(u);
+      });
+    }).catch(function(){});
+  }
   function open(t){
     if (t){ topic = t; box.querySelector('.fw-cap').textContent = t; form.elements.t.value = SESSION[t] ? '' : 'Хочу замовити: ' + t; }
     payBtn.hidden = !PAYABLE[topic];

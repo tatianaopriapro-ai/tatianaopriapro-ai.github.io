@@ -647,4 +647,4 @@
 [data-price] .uah-i{font:inherit;color:inherit}
 
 /* картка з фото, якому потрібно більше висоти на телефоні */
-@media (max-width:640px){.dir .im.tall{aspect-ratio:1/1}}
+@media (max-width:640px){.dir .im.tall{aspect-ratio:1/1}.dir .im.taller{aspect-ratio:4/5}}

@@ -648,3 +648,7 @@
 
 /* картка з фото, якому потрібно більше висоти на телефоні */
 @media (max-width:640px){.dir .im.tall{aspect-ratio:1/1}.dir .im.taller{aspect-ratio:4/5}}
+
+/* посилання для постійних клієнтів під першим питанням квізу */
+.quiz-note{margin-top:18px;font-size:15px;color:var(--muted)}
+.quiz-note .tlink{padding-top:0;margin-left:4px;color:var(--teal-d)}

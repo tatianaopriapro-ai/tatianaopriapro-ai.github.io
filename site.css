@@ -698,3 +698,46 @@
 .mband-f{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8px}
 .mband-pr{font-size:18px;color:var(--teal-d)}
 @media (max-width:640px){.mband{grid-template-columns:110px 1fr;gap:18px;padding:18px;margin-top:44px}.mband-p{font-size:15px}.mband-f .btn{min-height:46px;padding:0 22px}}
+/* подарунковий сертифікат */
+.gcert{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:1/1.32;padding:46px 34px;background:#fffdf8;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-12px;box-shadow:0 30px 60px -30px rgba(34,56,62,.35);text-align:center;color:var(--teal-d)}
+.gcert img.gc-logo{width:150px;height:auto;margin-bottom:6px}
+.gc-cap{font:500 12px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d)}
+.gc-to{font:400 clamp(30px,3.4vw,44px)/1.1 var(--serif)}
+.gc-line{width:60px;height:1px;background:var(--gold)}
+.gc-what{font:400 22px/1.25 var(--serif)}
+.gc-sub{font-size:14px;color:var(--muted);max-width:280px}
+.gc-foot{margin-top:10px;font-size:12px;letter-spacing:.04em;color:var(--muted);line-height:1.7}
+.gc-bird{position:absolute;right:26px;top:24px;width:42px;opacity:.55}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.three{grid-template-columns:1fr}}
+@media (max-width:760px){.four{grid-template-columns:1fr}.gcert{padding:40px 26px}}
+.mband.gift{background:#22383e;color:#faf7f1}
+.mband.gift:hover{background:#2a454c}
+.mband.gift .mband-h{color:#faf7f1}
+.mband.gift .mband-p,.mband.gift .mband-pr{color:#e6dccb}
+.mband.gift .cap{color:var(--gold-l)}
+.mband.gift .btn{background:var(--gold);color:var(--teal-d)}
+.mband-im.gc-mini{background:#fffdf8;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;color:var(--teal-d)}
+.gc-mini b{font:400 20px/1.1 var(--serif)}
+.gc-mini i{font:normal 500 8px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.gc-mini img{width:70%;height:auto}
+@media (max-width:640px){.gc-mini b{font-size:15px}.gc-mini i{font-size:7px}}
+.phero figure.gcert img.gc-logo{width:150px;aspect-ratio:auto}
+.phero figure.gcert img.gc-bird{width:42px;aspect-ratio:auto}
+.mband-im.gc-mini img{width:72%;aspect-ratio:auto;object-fit:contain}
+.gsum{position:relative;aspect-ratio:210/148;container-type:inline-size;overflow:hidden;background:radial-gradient(120% 90% at 18% 50%,#2f4a52 0%,#22383e 62%);color:#f3ede2;display:grid;grid-template-columns:38% 62%;box-shadow:0 30px 60px -30px rgba(34,56,62,.55)}
+.gsum::before{content:"";position:absolute;inset:2.6cqw;border:1px solid #c79d63;opacity:.75;pointer-events:none}
+.gsum::after{content:"";position:absolute;inset:3.3cqw;border:1px solid #c79d63;opacity:.3;pointer-events:none}
+.gs-l{display:flex;align-items:center;justify-content:center;position:relative}
+.gs-l::after{content:"";position:absolute;right:0;top:16%;bottom:16%;width:1px;background:linear-gradient(transparent,#c79d63,transparent)}
+.phero figure.gsum img.gs-logo{width:66%;height:auto;aspect-ratio:auto;object-fit:contain;box-shadow:none;border-radius:0}
+.gs-r{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6cqw 0 4cqw}
+.gs-cap{font:600 1.5cqw/1 var(--sans);letter-spacing:.42em;margin-right:-.42em;color:#e6c798;text-transform:uppercase}
+.gs-t{font:400 4.4cqw/1.1 var(--serif);margin-top:1.6cqw}
+.gs-sum{font:400 10.5cqw/1 var(--serif);color:#e6c798;margin:1.4cqw 0 .6cqw}
+.gs-for{font:600 1.45cqw/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.gs-o{width:16cqw;height:1px;background:linear-gradient(90deg,transparent,#c79d63,transparent);margin:2.2cqw 0}
+.gs-s{font:400 1.6cqw/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#b9c6c4}
+.gs-v{font:400 1.3cqw/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#b9c6c4;margin-top:2.4cqw}
+.phero figure.gsum{max-width:none;align-self:center}

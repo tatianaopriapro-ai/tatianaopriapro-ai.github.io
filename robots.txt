@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /social/
+Disallow: /sertyfikat-pdf-suma.html
 
 Sitemap: https://tatianaopria.com/sitemap.xml

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Сертифікат на суму — підготовка PDF</title>
+<link rel="icon" type="image/png" href="img/bird.png">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#eae1d2;font-family:"Mulish",system-ui,sans-serif;color:#1d2f33}
+  .tool{max-width:1200px;margin:0 auto;padding:28px 16px 60px;display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+  .ctl{background:#fffdf8;border:1px solid #d8cdbb;padding:20px;display:flex;flex-direction:column;gap:13px;border-radius:6px}
+  .ctl h1{font:400 22px/1.2 "Philosopher",serif;color:#22383e}
+  .ctl p{font-size:12.5px;color:#586665;line-height:1.5}
+  .ctl label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:#22383e}
+  .ctl input,.ctl select,.ctl textarea{font:400 15px "Mulish",sans-serif;padding:9px 11px;border:1px solid #d8cdbb;border-radius:4px;background:#fff}
+  .ctl button{font:600 15px "Mulish",sans-serif;padding:13px;border:0;border-radius:30px;background:#22383e;color:#fff;cursor:pointer}
+
+  /* сертифікат: фірмові кольори сайту */
+  .card{--bg:#22383e;--bg2:#2f4a52;--txt:#f3ede2;--acc:#e6c798;--line:#c79d63;--soft:#b9c6c4;
+        position:relative;width:100%;aspect-ratio:210/148;container-type:inline-size;overflow:hidden;
+        background:radial-gradient(120% 90% at 18% 50%,var(--bg2) 0%,var(--bg) 62%);color:var(--txt);
+        display:grid;grid-template-columns:38% 62%}
+  .card.light{--bg:#faf7f1;--bg2:#f1e9dc;--txt:#22383e;--acc:#86602f;--line:#c79d63;--soft:#586665}
+  .card::before{content:"";position:absolute;inset:2.6cqw;border:1px solid var(--line);opacity:.75;pointer-events:none}
+  .card::after{content:"";position:absolute;inset:3.3cqw;border:1px solid var(--line);opacity:.3;pointer-events:none}
+  .left{display:flex;align-items:center;justify-content:center;position:relative}
+  .left::after{content:"";position:absolute;right:0;top:16%;bottom:16%;width:1px;background:linear-gradient(transparent,var(--line),transparent)}
+  .logo{width:66%;height:auto}
+  .light .logo{filter:brightness(.72) saturate(1.3)}
+  .right{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6cqw 0 4cqw}
+  .cap{font:600 1.5cqw/1 "Mulish",sans-serif;letter-spacing:.42em;color:var(--acc);text-transform:uppercase;margin-right:-.42em}
+  .t1{font:400 4.4cqw/1.1 "Philosopher",serif;margin-top:1.6cqw;letter-spacing:.02em}
+  .sum{font:400 10.5cqw/1 "Philosopher",serif;color:var(--acc);margin:1.4cqw 0 .6cqw}
+  .for{font:600 1.45cqw/1.3 "Mulish",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--txt)}
+  .orn{width:16cqw;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:2.2cqw 0}
+  .t2{font:400 1.6cqw/1.5 "Mulish",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .to{font:italic 400 3.2cqw/1.2 "Philosopher",serif;margin-top:2cqw;color:var(--acc)}
+  .wish{font:italic 400 1.9cqw/1.45 "Philosopher",serif;margin-top:.7cqw;max-width:40cqw;white-space:pre-line;color:var(--txt);opacity:.9}
+  .foot{margin-top:2.4cqw;display:flex;gap:2.4cqw;font:400 1.3cqw/1 "Mulish",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  .foot b{font-weight:600;color:var(--txt)}
+  @media (max-width:800px){.tool{grid-template-columns:1fr}}
+  @page{size:A5 landscape;margin:0}
+  @media print{
+    html,body{background:#fff;height:148mm;overflow:hidden}
+    .ctl{display:none}
+    .tool{display:block;padding:0;max-width:none}
+    .card{width:210mm;height:148mm;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="tool">
+  <form class="ctl" id="f" onsubmit="return false">
+    <h1>Подарунковий сертифікат</h1>
+    <p>Заповніть поля — сертифікат оновлюється. Потім «Зберегти PDF»: у вікні друку оберіть «Зберегти як PDF» (на iPhone — «Поділитися» → «Зберегти у Файли»).</p>
+    <label>Стиль<select id="theme"><option value="dark">Темний (бірюза й золото)</option><option value="light">Світлий (молочний і золото)</option></select></label>
+    <label>Сума<select id="sum"><option data-for="Місяць у Жіночій майстерні">30</option><option data-for="Первинна консультація або сесія" selected>60</option><option data-for="Первинна консультація + сесія">120</option></select></label>
+    <label>Що покриває (можна змінити)<input id="for"></label>
+    <label>Кому (необов'язково)<input id="to" placeholder="Олені"></label>
+    <label>Побажання (необов'язково)<textarea id="wish" rows="3" maxlength="160" placeholder="З любов'ю — від Марини"></textarea></label>
+    <label>Дата покупки<input id="date" type="date"></label>
+    <label>Номер<input id="num"></label>
+    <button type="button" id="pdf">Зберегти PDF</button>
+  </form>
+  <div class="card" id="card">
+    <div class="left"><img class="logo" src="img/logo-main-gold.png" alt="OPRIA Tatiana" width="843" height="596"></div>
+    <div class="right">
+      <div class="cap">Подарунковий</div>
+      <div class="t1">Сертифікат</div>
+      <div class="sum" id="o-sum"></div>
+      <div class="for" id="o-for"></div>
+      <div class="orn"></div>
+      <div class="t2">на послуги психолога<br>Тетяни Опря</div>
+      <div class="to" id="o-to"></div>
+      <div class="wish" id="o-wish"></div>
+      <div class="foot"><span id="o-till"></span><span id="o-num"></span></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var M = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+  var d = new Date(), pad = function(n){ return String(n).padStart(2, '0'); };
+  $('date').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  $('num').value = 'OPR-' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + Math.floor(100 + Math.random() * 900);
+  var q = new URLSearchParams(location.search);
+  if (q.get('sum')) $('sum').value = q.get('sum');
+  if (q.get('to')) $('to').value = q.get('to');
+  if (q.get('wish')) $('wish').value = q.get('wish');
+  if (q.get('theme')) $('theme').value = q.get('theme');
+  var forTouched = false;
+  $('for').addEventListener('input', function(){ forTouched = true; });
+  $('sum').addEventListener('change', function(){ forTouched = false; });
+  function till(){
+    var p = $('date').value.split('-').map(Number); if (p.length < 3) return '';
+    var t = new Date(p[0], p[1] - 1 + 3, p[2]);
+    return 'Дійсний до <b>' + t.getDate() + ' ' + M[t.getMonth()] + ' ' + t.getFullYear() + '</b>';
+  }
+  function draw(){
+    $('card').className = 'card' + ($('theme').value === 'light' ? ' light' : '');
+    $('o-sum').textContent = $('sum').value + ' €';
+    var o = $('sum').options[$('sum').selectedIndex];
+    if (!forTouched) $('for').value = (o && o.getAttribute('data-for')) || '';
+    $('o-for').textContent = $('for').value.trim(); $('o-for').hidden = !$('for').value.trim();
+    var to = $('to').value.trim();
+    $('o-to').textContent = to ? 'для ' + to : ''; $('o-to').hidden = !to;
+    $('o-wish').textContent = $('wish').value.trim(); $('o-wish').hidden = !$('wish').value.trim();
+    $('o-till').innerHTML = till();
+    $('o-num').textContent = '№ ' + $('num').value;
+    document.title = 'Сертифікат ' + $('num').value + (to ? ' — ' + to : '');
+  }
+  $('f').addEventListener('input', draw); $('f').addEventListener('change', draw);
+  $('pdf').addEventListener('click', function(){ draw(); window.print(); });
+  draw();
+})();
+</script>
+</body>
+</html>

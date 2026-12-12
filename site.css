@@ -71,6 +71,8 @@
   .rot span{grid-area:1/1;opacity:0;transform:translateY(.28em);transition:opacity .7s,transform .7s}
   .rot span.on{opacity:1;transform:none}
   .rot span.out{opacity:0;transform:translateY(-.28em)}
+  .hero h1 .h1k{display:block;margin-bottom:16px}
+  h1 .h1s{display:block;font-size:.42em;line-height:1.25;font-weight:400;margin-top:.25em}
   .lead{font-size:19px;line-height:1.6;max-width:31em;margin-top:34px}
   .acts{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:40px}
   .hero figure{position:relative;align-self:stretch;min-height:620px;isolation:isolate}

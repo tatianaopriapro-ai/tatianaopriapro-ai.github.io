@@ -26,3 +26,6 @@
     });
   });
 })();
+
+/* оголошення з датою: ховаємо з дня, указаного в data-until */
+document.querySelectorAll('[data-until]').forEach(function(e){ if (Date.now() >= new Date(e.getAttribute('data-until') + 'T00:00:00+02:00')) e.hidden = true; });
